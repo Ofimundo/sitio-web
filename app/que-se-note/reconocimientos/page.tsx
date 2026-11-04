@@ -43,7 +43,8 @@ export default function QueSeNoteReconocimientosPage() {
   }
 
   return (
-    <section>
+    <div className="qsn-page-reconocimientos">
+      <section>
       <span className="kicker">Historial Global</span>
       <h1>
         Muro de los <br />
@@ -134,6 +135,7 @@ export default function QueSeNoteReconocimientosPage() {
         )}
       </div>
     </section>
+  </div>
   )
 }
 

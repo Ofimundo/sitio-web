@@ -1,4 +1,4 @@
-// Base de datos de Que Se Note
+// Base de datos central de Que Se Note
 export interface Competencia {
   id_competencia: number;
   tipo: "Transversales" | "Específicas" | string;
@@ -10541,4 +10541,45 @@ export const peopleList: Person[] = [
   }
 ];
 
-export const reconocimientosList: Reconocimiento[] = [];
+export const reconocimientosList: Reconocimiento[] = [
+  {
+    "id_reconocimiento": 43,
+    "fecha": "Octubre 2026",
+    "dimension": "SE NOTÓ",
+    "destinatarioId": 15,
+    "remitente": "Orlando Oyanedel",
+    "competencia": "Responsabilidad",
+    "categoria": "Accountability",
+    "mensaje": "Satenik asumió con compromiso y autonomía la gestión de Facturación durante las vacaciones de su supervisora, en un período especialmente complejo. Su capacidad para hacerse cargo y mantener el foco fue clave para asegurar la continuidad de la operación."
+  },
+  {
+    "id_reconocimiento": 13,
+    "fecha": "Octubre 2026",
+    "dimension": "SE NOTÓ",
+    "destinatarioId": 45,
+    "remitente": "Erika Rojas",
+    "competencia": "Responsabilidad",
+    "categoria": "Accountability",
+    "mensaje": "Eduardo asumió con compromiso y autonomía el proyecto Sodimac de LatamLite, coordinando a distintas áreas y al cliente. Su seguimiento fue clave para implementar oportunamente casi la totalidad del proyecto y respaldar la gestión de facturación y pago."
+  },
+  {
+    "id_reconocimiento": 15,
+    "fecha": "Octubre 2026",
+    "dimension": "SE NOTÓ",
+    "destinatarioId": 13,
+    "remitente": "Satenik Simonyan",
+    "competencia": "Apoyo a compañeros",
+    "categoria": "Compañerismo",
+    "mensaje": "Erika brindó apoyo constante para resolver casos complejos de importación de Global Horizon, aportando soluciones y orientación al equipo. Su colaboración oportuna permitió entregar las facturas de exportación y las guías a tiempo, evitando retrasos en las ventas internacionales."
+  },
+  {
+    "id_reconocimiento": 9,
+    "fecha": "Octubre 2026",
+    "dimension": "SE NOTÓ",
+    "destinatarioId": 20,
+    "remitente": "Herminia Tapia",
+    "competencia": "Orientación a Cliente interno y externo",
+    "categoria": "Customer Centric",
+    "mensaje": "César demostró una gran disposición para escuchar, comprender la urgencia y resolver una dificultad que impedía avanzar en una tarea prioritaria. Su apoyo oportuno y cercanía con el usuario fueron clave para superar el inconveniente y dar continuidad al trabajo."
+  }
+];

@@ -1,6 +1,6 @@
 export default function QueSeNoteProgramaPage() {
   return (
-    <>
+    <div className="qsn-page-programa">
       <section className="hero">
         <div>
           <span className="kicker">Conoce el programa</span>
@@ -149,7 +149,7 @@ export default function QueSeNoteProgramaPage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   )
 }
 

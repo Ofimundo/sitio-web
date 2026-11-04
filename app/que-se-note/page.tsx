@@ -3,7 +3,7 @@ import { ArrowRight, Compass } from "lucide-react"
 
 export default function QueSeNoteHomePage() {
   return (
-    <>
+    <div className="qsn-page-index">
       <section className="hero">
         <div className="hero-spotlight" />
         <div className="hero-glow" />
@@ -102,7 +102,7 @@ export default function QueSeNoteHomePage() {
           <span>QUE SE NOTE</span>
         </h2>
       </section>
-    </>
+    </div>
   )
 }
 

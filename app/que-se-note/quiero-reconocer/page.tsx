@@ -103,7 +103,13 @@ function QuieroReconocerContent() {
 
       const data = await res.json()
 
-      if (res.ok && data.status >= 200 && data.status < 300) {
+      if (
+        res.ok &&
+        (data.status === "success" ||
+          (typeof data.status === "number" &&
+            data.status >= 200 &&
+            data.status < 300))
+      ) {
         setStatus({
           type: "success",
           message: data.message || "¡El reconocimiento ha sido enviado con éxito!",
@@ -117,7 +123,8 @@ function QuieroReconocerContent() {
         window.scrollTo({ top: 0, behavior: "smooth" })
       } else {
         throw new Error(
-          data.error ||
+          data.message ||
+            data.error ||
             `El servidor respondió con código ${res.status}. Inténtalo nuevamente.`
         )
       }
@@ -130,7 +137,8 @@ function QuieroReconocerContent() {
   }
 
   return (
-    <section>
+    <div className="qsn-page-quieroreconocer">
+      <section>
       <div className="form-wrapper">
         <span className="kicker">Plan de Reconocimiento</span>
         <h1>
@@ -332,6 +340,7 @@ function QuieroReconocerContent() {
         </form>
       </div>
     </section>
+  </div>
   )
 }
 

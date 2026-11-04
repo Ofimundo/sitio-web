@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link"
 import {
   ChevronRight,
@@ -76,8 +76,19 @@ export default function QueSeNotePasaportesPage() {
     ? selectedPerson.competencias.filter((c) => c.tipo === "Específicas")
     : []
 
+  useEffect(() => {
+    if (selectedPerson) {
+      document.body.style.overflow = "hidden"
+    } else {
+      document.body.style.overflow = ""
+    }
+    return () => {
+      document.body.style.overflow = ""
+    }
+  }, [selectedPerson])
+
   return (
-    <>
+    <div className="qsn-page-pasaportes">
       <section>
         <span className="kicker">Directorio de talentos</span>
         <h1>PASAPORTES</h1>
@@ -195,7 +206,7 @@ export default function QueSeNotePasaportesPage() {
           </div>
         </div>
       )}
-    </>
+    </div>
   )
 }
 
