@@ -92,6 +92,7 @@ export function Footer() {
                             <li><Link href="/politica-de-privacidad" className="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block">Política de Privacidad</Link></li>
                             <li><a href="https://micuenta.ofimundo.cl/" className="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block">Mi Cuenta</a></li>
                             <li><Link href="/conoce-tu-factura" className="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block">Conoce tu factura</Link></li>
+                            <li><Link href="/puntoetico" className="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block">Punto Ético</Link></li>
                         </ul>
                     </div>
 

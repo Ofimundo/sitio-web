@@ -12,6 +12,34 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
+        source: "/puntoetico",
+        destination: "/puntoetico/index.html",
+      },
+      {
+        source: "/puntoetico/",
+        destination: "/puntoetico/index.html",
+      },
+      {
+        source: "/punto-etico",
+        destination: "/puntoetico/index.html",
+      },
+      {
+        source: "/punto-etico/",
+        destination: "/puntoetico/index.html",
+      },
+      {
+        source: "/puntoetico/index.php",
+        destination: "/puntoetico/index.html",
+      },
+      {
+        source: "/puntoetico/correo.php",
+        destination: "/api/puntoetico",
+      },
+      {
+        source: "/correo.php",
+        destination: "/api/puntoetico",
+      },
+      {
         source: "/especial-arriendo-impresoras",
         destination: "/especial-arriendo-impresoras/index.html",
       },
