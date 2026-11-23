@@ -1943,6 +1943,7 @@ export const peopleList: Person[] = [
       }
     ]
   },
+  /*
   {
     "id": 14,
     "nombre": "Valeria Millán",
@@ -2073,6 +2074,7 @@ export const peopleList: Person[] = [
       }
     ]
   },
+  */
   {
     "id": 15,
     "nombre": "Satenik Simonyan",
@@ -2617,6 +2619,7 @@ export const peopleList: Person[] = [
       }
     ]
   },
+  /*
   {
     "id": 19,
     "nombre": "Adán Moris",
@@ -2759,6 +2762,7 @@ export const peopleList: Person[] = [
       }
     ]
   },
+  */
   {
     "id": 20,
     "nombre": "César Caruz",
