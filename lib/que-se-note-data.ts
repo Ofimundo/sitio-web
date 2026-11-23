@@ -2901,6 +2901,7 @@ export const peopleList: Person[] = [
       }
     ]
   },
+  /*
   {
     "id": 21,
     "nombre": "Margarita Arraño",
@@ -3043,6 +3044,7 @@ export const peopleList: Person[] = [
       }
     ]
   },
+  */
   {
     "id": 22,
     "nombre": "Carolina Espinal",

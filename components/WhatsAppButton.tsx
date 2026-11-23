@@ -1,6 +1,7 @@
 "use client"
 
 import React from "react"
+import { usePathname } from "next/navigation"
 
 interface WhatsAppButtonProps {
   phoneNumber?: string
@@ -11,6 +12,13 @@ export function WhatsAppButton({
   phoneNumber = "56988229379",
   message = "Hola, me gustaría obtener más información sobre los servicios de Ofimundo.",
 }: WhatsAppButtonProps) {
+  const pathname = usePathname()
+
+  // Ocultar el botón flotante en la landing de dolar_intranet para mantenerla idéntica al original
+  if (pathname?.startsWith("/dolar")) {
+    return null
+  }
+
   const encodedMessage = encodeURIComponent(message)
   const href = `https://wa.me/${phoneNumber}?text=${encodedMessage}`
 
