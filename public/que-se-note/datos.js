@@ -1811,11 +1811,11 @@ const peopleList = [
   },
   {
     "id": 58,
-    "nombre": "Daniel Ortega",
-    "foto": "img/dreamtec/DanielOrtega.png",
+    "nombre": "Aliro Mella",
+    "foto": "img/dreamtec/AliroMella.png",
     "empresa": "Dreamtec",
-    "area": "Operaciones",
-    "cargo": "Analista de Ecommerce",
+    "area": "Comercial",
+    "cargo": "Experience Manager",
     "competencias": [
       { "id_competencia": 1, "tipo": "Transversales", "categoria": "Ambición", "competencia": "Orientación a resultados" },
       { "id_competencia": 2, "tipo": "Transversales", "categoria": "Ambición", "competencia": "Iniciativa" },
@@ -1834,8 +1834,11 @@ const peopleList = [
       { "id_competencia": 15, "tipo": "Transversales", "categoria": "Honestidad", "competencia": "Franqueza, Confiabilidad Integridad" },
       { "id_competencia": 16, "tipo": "Específicas", "categoria": "Trabajo bien hecho", "competencia": "Calidad del Trabajo" },
       { "id_competencia": 17, "tipo": "Específicas", "categoria": "Trabajo bien hecho", "competencia": "Profundidad en el conocimiento de los productos" },
-      { "id_competencia": 28, "tipo": "Específicas", "categoria": "Operaciones", "competencia": "Credibilidad Técnica" },
-      { "id_competencia": 29, "tipo": "Específicas", "categoria": "Operaciones", "competencia": "Levantamiento de Insights" }
+      { "id_competencia": 23, "tipo": "Específicas", "categoria": "Comercial", "competencia": "Dinamismo" },
+      { "id_competencia": 24, "tipo": "Específicas", "categoria": "Comercial", "competencia": "Negociación" },
+      { "id_competencia": 25, "tipo": "Específicas", "categoria": "Comercial", "competencia": "Conciencia Organizacional y Relacionamiento" },
+      { "id_competencia": 26, "tipo": "Específicas", "categoria": "Comercial", "competencia": "Presentación de Soluciones Comerciales" },
+      { "id_competencia": 27, "tipo": "Específicas", "categoria": "Comercial", "competencia": "Resolución de Problemas Comerciales" }
 
     ]
   },

@@ -7605,11 +7605,11 @@ export const peopleList: Person[] = [
   },
   {
     "id": 58,
-    "nombre": "Daniel Ortega",
-    "foto": "/que-se-note/img/dreamtec/DanielOrtega.png",
+    "nombre": "Aliro Mella",
+    "foto": "/que-se-note/img/dreamtec/AliroMella.png",
     "empresa": "Dreamtec",
-    "area": "Operaciones",
-    "cargo": "Analista de Ecommerce",
+    "area": "Comercial",
+    "cargo": "Experience Manager",
     "competencias": [
       {
         "id_competencia": 1,
@@ -7714,16 +7714,34 @@ export const peopleList: Person[] = [
         "competencia": "Profundidad en el conocimiento de los productos"
       },
       {
-        "id_competencia": 28,
+        "id_competencia": 23,
         "tipo": "Específicas",
-        "categoria": "Operaciones",
-        "competencia": "Credibilidad Técnica"
+        "categoria": "Comercial",
+        "competencia": "Dinamismo"
       },
       {
-        "id_competencia": 29,
+        "id_competencia": 24,
         "tipo": "Específicas",
-        "categoria": "Operaciones",
-        "competencia": "Levantamiento de Insights"
+        "categoria": "Comercial",
+        "competencia": "Negociación"
+      },
+      {
+        "id_competencia": 25,
+        "tipo": "Específicas",
+        "categoria": "Comercial",
+        "competencia": "Conciencia Organizacional y Relacionamiento"
+      },
+      {
+        "id_competencia": 26,
+        "tipo": "Específicas",
+        "categoria": "Comercial",
+        "competencia": "Presentación de Soluciones Comerciales"
+      },
+      {
+        "id_competencia": 27,
+        "tipo": "Específicas",
+        "categoria": "Comercial",
+        "competencia": "Resolución de Problemas Comerciales"
       }
     ]
   },
