@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ofimundo · Solicita tu prueba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/solicita-tu-prueba/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Blinker:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <img class="ofi" src="/solicita-tu-prueba/img/Logo_Ofimundo_Blanco2.svg" alt="Ofimundo">
+    </div>
+    <a href="https://ofimundo.cl/" class="btn btn-primary">Sitio Web</a>
+  </div>
+</header>
+
+<!-- ===================== CONTACTO / FORM ===================== -->
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" style="color:var(--white)">Da el primer paso</span>
+      <h2>3 MESES <span style="color:var(--magenta)">GRATIS</span></h2>
+      <p>Elimina tareas repetitivas con nuestras soluciones de automatización.</p>
+    </div>
+    <div class="formcard">
+      <h3>Completa el Formulario</h3>
+      <form id="miFormulario" method="POST" action="/solicita-tu-prueba/formulario.php" onsubmit="return false">
+        <div class="field"><label for="nombre">Nombre</label><input type="text" name="nombre" placeholder="Nombre y Apellido" required></div>
+        <div class="field"><label for="rut">RUT Empresa</label><input type="text" name="rut" placeholder="RUT Empresa" required></div>
+        <div class="field"><label for="empresa">Empresa</label><input type="text" name="empresa" placeholder="Nombre Empresa" required></div>
+        <div class="field"><label for="telefono">Teléfono</label><input type="tel" name="telefono" placeholder="+56 9 ..." required></div>
+        <div class="field"><label for="email">Email corporativo</label><input type="email" name="email" placeholder="nombre@empresa.cl" required></div>
+        <button type="submit" class="btn btn-primary">Enviar solicitud →</button>
+        <p class="legal">Al enviar aceptas la política de privacidad de Ofimundo.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="fbrand">
+      <img src="/solicita-tu-prueba/img/Logo_Ofimundo_Blanco.svg" alt="Ofimundo">
+    </div>
+    <div class="social">
+      <a href="https://www.instagram.com/ofimundo_empresas"><img src="/solicita-tu-prueba/img/icon.instagram.svg" alt="Ofimundo Instagram" height="20"></a>
+      <a href="https://www.facebook.com/SolucionesOfimundo"><img src="/solicita-tu-prueba/img/icon.facebook.svg" alt="Ofimundo Instagram" height="20"></a>
+      <a href="https://linkedin.com/company/ofimundo"><img src="/solicita-tu-prueba/img/icon.linkedin.svg" alt="Ofimundo Instagram" height="20"></a>
+      <a href="https://ofimundo.cl"><img src="/solicita-tu-prueba/img/icon.web.svg" alt="Ofimundo Instagram" height="20"></a>
+    </div>
+    <div class="cr">© Ofimundo · Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+
+     <script>
+document.getElementById("miFormulario").addEventListener("submit", function(e) {
+    e.preventDefault(); // evita recarga
+
+    const form = this;
+    const formData = new FormData(form);
+
+    fetch("/solicita-tu-prueba/formulario.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.status === 200) {
+            window.location.href = "/solicita-tu-prueba/formulario-enviado";
+        } else {
+            alert("❌ Error al enviar: " + JSON.stringify(data.response));
+        }
+    })
+    .catch(error => {
+        alert("⚠️ Error de conexión con el servidor");
+        console.error(error);
+    });
+});
+</script>
+</body>
+</html>

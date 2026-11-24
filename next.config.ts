@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["mssql", "tedious"],
   images: {
     remotePatterns: [
       {
@@ -58,6 +59,42 @@ const nextConfig: NextConfig = {
       {
         source: "/formulario.php",
         destination: "/api/especial-arriendo-impresoras/formulario",
+      },
+      {
+        source: "/correlavoz",
+        destination: "/correlavoz/index.html",
+      },
+      {
+        source: "/correlavoz/",
+        destination: "/correlavoz/index.html",
+      },
+      {
+        source: "/corre-la-voz",
+        destination: "/correlavoz/index.html",
+      },
+      {
+        source: "/corre-la-voz/",
+        destination: "/correlavoz/index.html",
+      },
+      {
+        source: "/solicita-tu-prueba",
+        destination: "/solicita-tu-prueba/index.html",
+      },
+      {
+        source: "/solicita-tu-prueba/",
+        destination: "/solicita-tu-prueba/index.html",
+      },
+      {
+        source: "/solicita-tu-prueba/formulario.php",
+        destination: "/api/solicita-tu-prueba/formulario",
+      },
+      {
+        source: "/solicita-tu-prueba/formulario-enviado",
+        destination: "/solicita-tu-prueba/formulario-enviado.html",
+      },
+      {
+        source: "/solicita-tu-prueba/formulario-enviado.html",
+        destination: "/solicita-tu-prueba/formulario-enviado.html",
       },
     ];
   },
