@@ -10,6 +10,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const successMessage = document.getElementById("successMessage");
     window.currentStep = 1;
 
+    // 🔹 Restricción estricta de teléfonos en tiempo real (solo números, máx 11 dígitos)
+    const telReferidor = document.getElementById("referidor_telefono");
+    const telReferido = document.getElementById("referido_telefono");
+
+    [telReferidor, telReferido].forEach((el) => {
+        if (!el) return;
+        el.setAttribute("maxlength", "11");
+        el.setAttribute("inputmode", "numeric");
+        el.addEventListener("input", function () {
+            this.value = this.value.replace(/[^0-9]/g, "").slice(0, 11);
+        });
+    });
+
     // 🔹 Límite y contador de caracteres para referido_info
     const refInfo = document.getElementById("referido_info");
     const refInfoCounter = document.getElementById("contador_info");
@@ -78,6 +91,16 @@ document.addEventListener("DOMContentLoaded", function () {
                 valid = false;
                 showError(field, "Este campo es obligatorio");
                 if (!firstInvalid) firstInvalid = field;
+            }
+
+            // Validar teléfono
+            if (field.type === "tel" || field.id.includes("telefono")) {
+                const telClean = value.replace(/[^0-9]/g, "");
+                if (telClean.length < 8 || telClean.length > 11) {
+                    valid = false;
+                    showError(field, "Ingresa un teléfono válido de 8 a 11 dígitos");
+                    if (!firstInvalid) firstInvalid = field;
+                }
             }
 
             // Validar email
@@ -195,8 +218,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 form.classList.add("hidden");
                 successMessage.classList.remove("hidden");
                 window.scrollTo({ top: successMessage.offsetTop, behavior: "smooth" });
+            } else if (response.status === 401) {
+                alert("La sesión de envío ha expirado o no está autorizada. Por favor, refresca la página e intenta nuevamente.");
             } else {
-                alert(`Error ${response.status}: ${responseBody}`);
+                alert("Ocurrió un problema al procesar la solicitud. Por favor intenta nuevamente más tarde.");
             }
         } catch (error) {
             console.error("❌ Error de conexión:", error);

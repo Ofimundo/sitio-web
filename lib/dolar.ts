@@ -37,6 +37,11 @@ export function formatFechaDolar(date: Date = new Date()): string {
   return `${day} de ${monthName} de ${year}`
 }
 
+export function formatValorDolar(valor: number): string {
+  const formateado = Math.round(valor).toLocaleString("es-CL")
+  return `$ ${formateado}`
+}
+
 /**
  * Consulta de forma segura y parametrizada el valor del Dólar Ofimundo (código '05')
  * en la base de datos SQL Server [SGCX].[dbo].[Monedas_Val].
@@ -101,17 +106,18 @@ export async function getDolarOfimundo(): Promise<DolarData> {
       fecha: fechaHoyStr,
       fechaIso,
       valor,
-      valorFormateado: `$ ${valor}.-`,
+      valorFormateado: formatValorDolar(valor),
       moneda: "05",
       nombre: "Dolar Ofimundo",
     }
   } catch (error) {
     console.error("Error al consultar Dólar Ofimundo en SQL Server:", error)
+    const valor = 1032
     return {
       fecha: fechaHoyStr,
       fechaIso,
-      valor: 1032,
-      valorFormateado: "$ 1032.-",
+      valor,
+      valorFormateado: formatValorDolar(valor),
       moneda: "05",
       nombre: "Dolar Ofimundo",
       esEstimado: true,

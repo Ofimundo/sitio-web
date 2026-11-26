@@ -32,13 +32,21 @@
     </div>
     <div class="formcard">
       <h3>Completa el Formulario</h3>
-      <form id="miFormulario" method="POST" action="/solicita-tu-prueba/formulario.php" onsubmit="return false">
-        <div class="field"><label for="nombre">Nombre</label><input type="text" name="nombre" placeholder="Nombre y Apellido" required></div>
-        <div class="field"><label for="rut">RUT Empresa</label><input type="text" name="rut" placeholder="RUT Empresa" required></div>
-        <div class="field"><label for="empresa">Empresa</label><input type="text" name="empresa" placeholder="Nombre Empresa" required></div>
-        <div class="field"><label for="telefono">Teléfono</label><input type="tel" name="telefono" placeholder="+56 9 ..." required></div>
-        <div class="field"><label for="email">Email corporativo</label><input type="email" name="email" placeholder="nombre@empresa.cl" required></div>
-        <button type="submit" class="btn btn-primary">Enviar solicitud →</button>
+      <form id="miFormulario" method="POST" action="/api/solicita-tu-prueba/formulario">
+        <div class="field"><label for="nombre">Nombre</label><input type="text" id="nombre" name="nombre" placeholder="Nombre y Apellido" required maxlength="100"></div>
+        <div class="field">
+          <label for="rut">RUT Empresa</label>
+          <input type="text" id="rut" name="rut" placeholder="76.123.456-7" required maxlength="12" autocomplete="off" inputmode="text">
+          <span id="rutError" style="color: #e3314f; font-size: 12px; display: none; margin-top: 4px; font-weight: 600;"></span>
+        </div>
+        <div class="field"><label for="empresa">Empresa</label><input type="text" id="empresa" name="empresa" placeholder="Nombre Empresa" required maxlength="100"></div>
+        <div class="field">
+          <label for="telefono">Teléfono</label>
+          <input type="tel" id="telefono" name="telefono" placeholder="987654321" required maxlength="11" autocomplete="tel" inputmode="numeric">
+          <span id="telError" style="color: #e3314f; font-size: 12px; display: none; margin-top: 4px; font-weight: 600;"></span>
+        </div>
+        <div class="field"><label for="email">Email corporativo</label><input type="email" id="email" name="email" placeholder="nombre@empresa.cl" required maxlength="100" autocomplete="email"></div>
+        <button type="submit" id="btnSubmit" class="btn btn-primary">Enviar solicitud →</button>
         <p class="legal">Al enviar aceptas la política de privacidad de Ofimundo.</p>
       </form>
     </div>
@@ -62,9 +70,172 @@
 </footer>
 
 
-     <script>
+<script>
+// --- FORMATEO Y VALIDACIÓN EN TIEMPO REAL ---
+const inputRut = document.getElementById("rut");
+const inputTel = document.getElementById("telefono");
+const rutError = document.getElementById("rutError");
+const telError = document.getElementById("telError");
+
+// Validador de RUT chileno: acepta formatos con o sin puntos y rechaza letras distintas de K y números repetidos
+function esRutValido(rutRaw) {
+    if (!rutRaw || typeof rutRaw !== "string") return false;
+    // Rechazar caracteres no permitidos (letras distintas de K)
+    if (/[^0-9kK.\-\s]/.test(rutRaw)) return false;
+
+    const limpio = rutRaw.replace(/[^0-9kK]/g, "").toUpperCase();
+    if (limpio.length < 8 || limpio.length > 9) return false;
+
+    const cuerpo = limpio.slice(0, -1);
+    // Rechazar números repetidos como 11111111-1
+    if (/^(\d)\1+$/.test(cuerpo)) return false;
+
+    return /^[0-9]{7,8}[0-9K]$/.test(limpio);
+}
+
+function showFormAlert(msg) {
+    let alertBox = document.getElementById("formAlertMsg");
+    if (!alertBox) {
+        alertBox = document.createElement("div");
+        alertBox.id = "formAlertMsg";
+        alertBox.style.cssText = "background: #fef2f2; border: 1px solid #ef4444; color: #b91c1c; padding: 12px 16px; border-radius: 10px; margin-bottom: 16px; font-size: 13px; font-weight: 600; line-height: 1.4; display: flex; align-items: center; gap: 8px;";
+        const btn = document.getElementById("btnSubmit");
+        btn.parentNode.insertBefore(alertBox, btn);
+    }
+    alertBox.innerHTML = `<span>⚠️</span> <span>${msg}</span>`;
+    alertBox.style.display = "flex";
+}
+
+function hideFormAlert() {
+    const alertBox = document.getElementById("formAlertMsg");
+    if (alertBox) alertBox.style.display = "none";
+}
+
+// 1. Bloqueo estricto de teclas no permitidas en RUT (solo números y K)
+inputRut.addEventListener("keypress", function(e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const char = String.fromCharCode(e.which || e.keyCode);
+    if (!/[0-9kK]/.test(char)) {
+        e.preventDefault();
+        return false;
+    }
+});
+
+// 2. Formatear RUT automáticamente con puntos y guión y limitar a largo máximo de RUT
+inputRut.addEventListener("input", function(e) {
+    hideFormAlert();
+    let valor = this.value.replace(/[^0-9kK]/g, "").toUpperCase();
+
+    // Limitar largo permitido para un RUT (máximo 9 caracteres: 8 cuerpo + 1 DV)
+    if (valor.length > 9) {
+        valor = valor.slice(0, 9);
+    }
+
+    if (valor.length > 1) {
+        const cuerpo = valor.slice(0, -1);
+        const dv = valor.slice(-1);
+        let formato = "";
+        let count = 0;
+        for (let i = cuerpo.length - 1; i >= 0; i--) {
+            formato = cuerpo[i] + formato;
+            count++;
+            if (count === 3 && i > 0) {
+                formato = "." + formato;
+                count = 0;
+            }
+        }
+        this.value = formato + "-" + dv;
+    } else {
+        this.value = valor;
+    }
+
+    if (rutError) {
+        rutError.style.display = "none";
+        this.style.borderColor = "";
+    }
+});
+
+inputRut.addEventListener("blur", function() {
+    const valor = this.value.trim();
+    if (valor && !esRutValido(valor)) {
+        if (rutError) {
+            rutError.textContent = "⚠️ RUT inválido. Formato requerido: 76.123.456-7";
+            rutError.style.display = "block";
+        }
+        this.style.borderColor = "#e3314f";
+    } else if (valor && esRutValido(valor)) {
+        if (rutError) rutError.style.display = "none";
+        this.style.borderColor = "#10b981";
+    }
+});
+
+// 3. Bloqueo estricto de caracteres no numéricos en Teléfono (solo dígitos 0-9)
+inputTel.addEventListener("keypress", function(e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const char = String.fromCharCode(e.which || e.keyCode);
+    if (!/[0-9]/.test(char)) {
+        e.preventDefault();
+        return false;
+    }
+});
+
+// 4. Validación en tiempo real del teléfono: solo números y máx 11 dígitos
+inputTel.addEventListener("input", function(e) {
+    hideFormAlert();
+    this.value = this.value.replace(/[^0-9]/g, "").slice(0, 11);
+    if (telError) {
+        telError.style.display = "none";
+        this.style.borderColor = "";
+    }
+});
+
+inputTel.addEventListener("blur", function() {
+    const valor = this.value.trim();
+    if (valor && (valor.length < 8 || valor.length > 11)) {
+        if (telError) {
+            telError.textContent = "⚠️ El teléfono debe tener entre 8 y 11 dígitos numéricos.";
+            telError.style.display = "block";
+        }
+        this.style.borderColor = "#e3314f";
+    } else if (valor) {
+        if (telError) telError.style.display = "none";
+        this.style.borderColor = "#10b981";
+    }
+});
+
+// Envío del Formulario
 document.getElementById("miFormulario").addEventListener("submit", function(e) {
-    e.preventDefault(); // evita recarga
+    e.preventDefault();
+    hideFormAlert();
+
+    const rutValor = inputRut.value.trim();
+    if (!esRutValido(rutValor)) {
+        if (rutError) {
+            rutError.textContent = "⚠️ Por favor ingrese un RUT válido (ej: 76.123.456-7).";
+            rutError.style.display = "block";
+        }
+        inputRut.style.borderColor = "#e3314f";
+        showFormAlert("Por favor ingrese un RUT válido (ej: 76.123.456-7).");
+        inputRut.focus();
+        return;
+    }
+
+    const telValor = inputTel.value.trim();
+    if (telValor.length < 8 || telValor.length > 11 || !/^[0-9]+$/.test(telValor)) {
+        if (telError) {
+            telError.textContent = "⚠️ Por favor ingrese un número de teléfono válido (entre 8 y 11 dígitos numéricos).";
+            telError.style.display = "block";
+        }
+        inputTel.style.borderColor = "#e3314f";
+        showFormAlert("Por favor ingrese un número de teléfono válido (entre 8 y 11 dígitos numéricos).");
+        inputTel.focus();
+        return;
+    }
+
+    const btn = document.getElementById("btnSubmit");
+    const originalText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Enviando...";
 
     const form = this;
     const formData = new FormData(form);
@@ -73,17 +244,22 @@ document.getElementById("miFormulario").addEventListener("submit", function(e) {
         method: "POST",
         body: formData
     })
-    .then(res => res.json())
-    .then(data => {
-        if (data.status === 200) {
+    .then(async (res) => {
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && (data.status === 200 || data.success)) {
             window.location.href = "/solicita-tu-prueba/formulario-enviado";
         } else {
-            alert("❌ Error al enviar: " + JSON.stringify(data.response));
+            const errorMsg = data.error || (data.response && data.response.error) || "Error de conexión con el servidor. Sus datos se han mantenido intactos; por favor intente enviar nuevamente.";
+            showFormAlert(errorMsg);
+            btn.disabled = false;
+            btn.textContent = originalText;
         }
     })
     .catch(error => {
-        alert("⚠️ Error de conexión con el servidor");
+        showFormAlert("Error de conexión con el servidor. Sus datos se han mantenido intactos; por favor intente enviar nuevamente.");
         console.error(error);
+        btn.disabled = false;
+        btn.textContent = originalText;
     });
 });
 </script>

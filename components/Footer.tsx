@@ -32,7 +32,7 @@ export function Footer() {
                     <div>
                         <Link href="/" onClick={scrollToTop} className="inline-block mb-4" aria-label="Ir al inicio">
                             <Image
-                                src="https://d3d57fbyf4vdnc.cloudfront.net/banco_imagenes/01-logos/logo-ofimundo-blanco.png"
+                                src="/logo-ofimundo-navidad-blanco.png"
                                 alt="Ofimundo"
                                 width={180}
                                 height={44}
@@ -90,7 +90,7 @@ export function Footer() {
                         </h4>
                         <ul className="space-y-3 mb-6">
                             <li><Link href="/politica-de-privacidad" className="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block">Política de Privacidad</Link></li>
-                            <li><a href="https://micuenta.ofimundo.cl/" className="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block">Mi Cuenta</a></li>
+                            <li><Link href="/micuenta" className="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block">Mi Cuenta</Link></li>
                             <li><Link href="/conoce-tu-factura" className="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block">Conoce tu factura</Link></li>
                             <li><Link href="/puntoetico" className="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block">Punto Ético</Link></li>
                         </ul>

@@ -100,6 +100,38 @@ export interface SoftlandInjectionResult {
   message: string
 }
 
+export interface SolicitaTuPruebaParams {
+  empresa: string
+  rut: string
+  nombre: string
+  telefono: string
+  email: string
+}
+
+/**
+ * Invoca el procedimiento almacenado [dbo].[PA_INS_LANDING_SOLICITA_TU_PRUEBA_FORMULARIO]
+ * para crear ficha de cliente, contacto, evento en CRM y disparar notificación de correo.
+ */
+export async function injectSolicitaTuPrueba(
+  params: SolicitaTuPruebaParams
+): Promise<SoftlandInjectionResult> {
+  const connection = await getConnection()
+  const request = connection.request()
+
+  request.input("json", sql.NVarChar(sql.MAX), JSON.stringify(params))
+  request.output("resultado", sql.NVarChar(255))
+
+  const result = await request.execute("[dbo].[PA_INS_LANDING_SOLICITA_TU_PRUEBA_FORMULARIO]")
+  const responseText = String(result.output.resultado ?? "")
+
+  const isSuccess = responseText === "200" || responseText.startsWith("ÉXITO")
+
+  return {
+    success: isSuccess,
+    message: responseText,
+  }
+}
+
 
 /**
  * Invoca el procedimiento almacenado [SOFTLAND].[PA_INS_SITIO_OFIMUNDO_V2]
@@ -111,10 +143,9 @@ export async function injectSoftlandCotizacion(
   const connection = await getConnection()
   const request = connection.request()
 
-  // Formatear RUT a dígitos sin puntos/DV para cumplir con CodAux (VARCHAR 10)
+  // Enviar el RUT a la base de datos (acepta con o sin formato)
   const cleanRut = formatRutSoftland(params.rut_empresa)
-
-  request.input("rut_empresa", sql.VarChar(20), cleanRut)
+  request.input("rut_empresa", sql.VarChar(20), (params.rut_empresa || cleanRut).slice(0, 20))
   request.input("nombre_empresa", sql.VarChar(100), (params.nombre_empresa || "EMPRESA SIN NOMBRE").slice(0, 100))
   request.input("nombre_completo", sql.VarChar(50), (params.nombre_completo || "CONTACTO WEB").slice(0, 30))
   request.input("telefono", sql.VarChar(30), (params.telefono || "").slice(0, 20))

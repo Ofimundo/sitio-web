@@ -19,6 +19,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Corre la Voz - Ofimundo</title>
+    <meta name="description" content="Campaña Corre la Voz de Ofimundo. Refiere a una empresa y gana giftcards de hasta $100.000 por cada referido que contrate nuestros servicios." />
+    <link rel="canonical" href="https://ofimundo.cl/correlavoz" />
+    <script src="/correlavoz/js/session_correlavoz.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
       /* -----------------------------------------------------
@@ -190,6 +193,58 @@
         .hero-bg {
           background-attachment: scroll;
         }
+      }
+
+      /* -----------------------------------------------------
+        Footer Card & Badges (Matching Main Site)
+        ----------------------------------------------------- */
+      .footer-card {
+        background: linear-gradient(
+          135deg,
+          rgba(88, 28, 135, 0.45) 0%,
+          rgba(131, 24, 67, 0.35) 100%
+        ) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      }
+
+      .footer-title-bar {
+        display: inline-block !important;
+        width: 4px !important;
+        height: 24px !important;
+        background: linear-gradient(
+          180deg,
+          #ec4899 0%,
+          #8b5cf6 100%
+        ) !important;
+        border-radius: 9999px !important;
+        flex-shrink: 0 !important;
+      }
+
+      .footer-social-icon {
+        width: 44px !important;
+        height: 44px !important;
+        background: linear-gradient(
+          135deg,
+          #ec4899 0%,
+          #8b5cf6 100%
+        ) !important;
+        border-radius: 0.75rem !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        transition: all 0.3s ease !important;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3) !important;
+      }
+
+      .footer-social-icon:hover {
+        background: linear-gradient(
+          135deg,
+          #db2777 0%,
+          #7c3aed 100%
+        ) !important;
+        transform: translateY(-2px) !important;
       }
     </style>
     <!-- Meta Pixel Code -->
@@ -843,16 +898,18 @@
         >
           <!-- Grid principal con fondo semi-transparente -->
           <div
-            class="bg-gradient-to-r from-purple-900/40 to-pink-900/40 backdrop-blur-sm rounded-3xl p-8 sm:p-12 mb-8"
+            class="footer-card rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-12 mb-8"
           >
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10">
               <!-- Logo -->
               <div>
-                <img
-                  src="/correlavoz/images/logo-ofimundo.png"
-                  alt="Ofimundo"
-                  class="h-12 brightness-0 invert mb-6"
-                />
+                <a href="/" class="inline-block mb-4" aria-label="Ir al inicio">
+                  <img
+                    src="https://d3d57fbyf4vdnc.cloudfront.net/banco_imagenes/01-logos/logo-ofimundo-blanco.png"
+                    alt="Ofimundo"
+                    class="h-9 sm:h-10 w-auto object-contain"
+                  />
+                </a>
                 <p class="text-white/90 text-base mb-6 leading-relaxed">
                   Tu transformación,<br />nuestra pasión
                 </p>
@@ -860,7 +917,8 @@
                   <!-- YouTube -->
                   <a
                     href="https://www.youtube.com/@Ofimundo."
-                    class="w-11 h-11 bg-gradient-to-br from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 rounded-xl flex items-center justify-center transition-all shadow-lg"
+                    class="footer-social-icon"
+                    aria-label="YouTube"
                   >
                     <svg
                       class="w-5 h-5 text-white"
@@ -875,7 +933,8 @@
                   <!-- LinkedIn -->
                   <a
                     href="https://www.linkedin.com/company/ofimundo/?originalSubdomain=cl"
-                    class="w-11 h-11 bg-gradient-to-br from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 rounded-xl flex items-center justify-center transition-all shadow-lg"
+                    class="footer-social-icon"
+                    aria-label="LinkedIn"
                   >
                     <svg
                       class="w-5 h-5 text-white"
@@ -890,7 +949,8 @@
                   <!-- Instagram -->
                   <a
                     href="https://www.instagram.com/ofimundo_empresas"
-                    class="w-11 h-11 bg-gradient-to-br from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 rounded-xl flex items-center justify-center transition-all shadow-lg"
+                    class="footer-social-icon"
+                    aria-label="Instagram"
                   >
                     <svg
                       class="w-5 h-5 text-white"
@@ -910,29 +970,27 @@
                 <h4
                   class="text-white font-bold text-lg mb-5 flex items-center gap-2"
                 >
-                  <span
-                    class="w-1 h-6 bg-gradient-to-b from-pink-500 to-purple-600 rounded-full"
-                  ></span>
+                  <span class="footer-title-bar"></span>
                   Empresa
                 </h4>
                 <ul class="space-y-3">
                   <li>
                     <a
-                      href="https://micuenta.ofimundo.cl/"
+                      href="/"
                       class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
                       >Home</a
                     >
                   </li>
                   <li>
                     <a
-                      href="https://www.ofimundo.cl/aniversario"
+                      href="/somos-ofimundo"
                       class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
                       >Somos Ofimundo</a
                     >
                   </li>
                   <li>
                     <a
-                      href="https://www.ofimundo.cl/contacto.html"
+                      href="/contacto"
                       class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
                       >Contacto</a
                     >
@@ -945,38 +1003,29 @@
                 <h4
                   class="text-white font-bold text-lg mb-5 flex items-center gap-2"
                 >
-                  <span
-                    class="w-1 h-6 bg-gradient-to-b from-pink-500 to-purple-600 rounded-full"
-                  ></span>
+                  <span class="footer-title-bar"></span>
                   Servicios
                 </h4>
                 <ul class="space-y-3">
                   <li>
                     <a
-                      href="https://www.ofimundo.cl/servicios/mps.html"
+                      href="/soluciones#mps"
                       class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
                       >MPS</a
                     >
                   </li>
                   <li>
                     <a
-                      href="https://www.ofimundo.cl/servicios/smart-office.html"
+                      href="/soluciones#salas"
                       class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
-                      >Salas Inmersivas</a
+                      >Salas Colaborativas</a
                     >
                   </li>
                   <li>
                     <a
-                      href="https://www.ofimundo.cl/servicios/rpa.html"
+                      href="/soluciones#automatizaciones"
                       class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
                       >Automatización</a
-                    >
-                  </li>
-                  <li>
-                    <a
-                      href="https://www.ofimundo.cl/servicios/daas.html"
-                      class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
-                      >DaaS</a
                     >
                   </li>
                 </ul>
@@ -987,15 +1036,13 @@
                 <h4
                   class="text-white font-bold text-lg mb-5 flex items-center gap-2"
                 >
-                  <span
-                    class="w-1 h-6 bg-gradient-to-b from-pink-500 to-purple-600 rounded-full"
-                  ></span>
+                  <span class="footer-title-bar"></span>
                   Legal
                 </h4>
                 <ul class="space-y-3 mb-6">
                   <li>
                     <a
-                      href="https://www.ofimundo.cl/politica-de-privacidad-de-datos.html"
+                      href="/politica-de-privacidad"
                       class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
                       >Política de Privacidad</a
                     >
@@ -1003,8 +1050,63 @@
                   <li>
                     <a
                       href="https://micuenta.ofimundo.cl/"
+                      target="_blank"
+                      rel="noopener noreferrer"
                       class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
                       >Mi Cuenta</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="/conoce-tu-factura"
+                      class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
+                      >Conoce tu factura</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="/puntoetico"
+                      class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
+                      >Punto Ético</a
+                    >
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Grupo Ofimundo -->
+              <div>
+                <h4
+                  class="text-white font-bold text-lg mb-5 flex items-center gap-2"
+                >
+                  <span class="footer-title-bar"></span>
+                  Grupo Ofimundo
+                </h4>
+                <ul class="space-y-3 mb-6">
+                  <li>
+                    <a
+                      href="https://dreamtec.cl/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
+                      >Dreamtec</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="https://globalhorizonlatam.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
+                      >Global Horizon Latam</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="https://cxhiway.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
+                      >Hiway</a
                     >
                   </li>
                 </ul>
@@ -1012,11 +1114,99 @@
             </div>
           </div>
 
-          <!-- Copyright -->
-          <div class="text-center">
-            <p class="text-white/60 text-sm">
-              Copyright © 2025 | Ofimundo, todos los derechos reservados
+          <!-- Bottom bar: Copyright y Grupo Empresarial Ofimundo -->
+          <div
+            class="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4"
+          >
+            <p
+              class="text-white/70 text-xs sm:text-sm order-2 md:order-1 text-center md:text-left"
+            >
+              Copyright © 2026 | Ofimundo, todos los derechos reservados
             </p>
+
+            <div
+              class="flex flex-col items-center md:items-end gap-1.5 order-1 md:order-2"
+            >
+              <p class="text-white/70 text-xs sm:text-sm">
+                Un ecosistema de soluciones para cada desafío
+              </p>
+              <div
+                class="flex flex-wrap items-center justify-center md:justify-end gap-3 sm:gap-4"
+              >
+                <span
+                  class="text-white/80 text-sm sm:text-base font-medium tracking-wider uppercase"
+                >
+                  GRUPO EMPRESARIAL OFIMUNDO
+                </span>
+                <div class="flex items-center gap-3">
+                  <a
+                    href="https://www.ofimundo.cl/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-start w-[28px] h-[28px] overflow-hidden opacity-90 hover:opacity-100 transition-opacity"
+                    title="Ofimundo"
+                    aria-label="Ofimundo"
+                  >
+                    <img
+                      src="/ofimundo.png"
+                      alt="Ofimundo"
+                      class="h-[28px] w-auto max-w-none shrink-0"
+                    />
+                  </a>
+                  <span class="text-white/40 text-sm select-none">|</span>
+                  <a
+                    href="https://dreamtec.cl/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-start w-[21px] h-[28px] overflow-hidden opacity-90 hover:opacity-100 transition-opacity"
+                    title="Dreamtec"
+                    aria-label="Dreamtec"
+                  >
+                    <img
+                      src="/dreamtec.png"
+                      alt="Dreamtec"
+                      class="h-[28px] w-auto max-w-none shrink-0"
+                    />
+                  </a>
+                  <span class="text-white/40 text-sm select-none">|</span>
+                  <a
+                    href="https://globalhorizonlatam.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-start w-[27px] h-[28px] overflow-hidden opacity-90 hover:opacity-100 transition-opacity"
+                    title="Global Horizon"
+                    aria-label="Global Horizon"
+                  >
+                    <img
+                      src="/global.png"
+                      alt="Global Horizon"
+                      class="h-[28px] w-auto max-w-none shrink-0"
+                    />
+                  </a>
+                  <span class="text-white/40 text-sm select-none">|</span>
+                  <a
+                    href="https://cxhiway.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center h-[28px] text-white opacity-90 hover:opacity-100 transition-opacity"
+                    title="Hiway"
+                    aria-label="Hiway"
+                  >
+                    <svg
+                      class="h-[25px] w-auto"
+                      viewBox="0 0 20 22"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2 1H13.5L19 11L13.5 21H2L7.5 11L2 1Z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </footer>

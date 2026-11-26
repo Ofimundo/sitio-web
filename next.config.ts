@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [];
+  },
   async rewrites() {
     return [
       {
@@ -95,6 +98,22 @@ const nextConfig: NextConfig = {
       {
         source: "/solicita-tu-prueba/formulario-enviado.html",
         destination: "/solicita-tu-prueba/formulario-enviado.html",
+      },
+      {
+        source: "/micuenta/application/correlavoz.php",
+        destination: "/correlavoz/index.html",
+      },
+      {
+        source: "/micuenta/application/correlavoz.php/",
+        destination: "/correlavoz/index.html",
+      },
+      {
+        source: "/micuenta/application/correlavoz",
+        destination: "/correlavoz/index.html",
+      },
+      {
+        source: "/micuenta/application/correlavoz/",
+        destination: "/correlavoz/index.html",
       },
     ];
   },

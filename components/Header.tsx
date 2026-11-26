@@ -43,7 +43,7 @@ export function Header() {
           <Link href="/" className="logo-link flex items-center" onClick={handleLogoClick} aria-label="Ir al inicio">
             <Image
               className="logo-light w-[140px] sm:w-[180px] md:w-[220px] h-auto"
-              src="https://d3d57fbyf4vdnc.cloudfront.net/banco_imagenes/01-logos/logo-ofimundo.png"
+              src="/logo-ofimundo-navidad.png"
               alt="Ofimundo"
               width={230}
               height={50}
@@ -51,7 +51,7 @@ export function Header() {
             />
             <Image
               className="logo-dark w-[140px] sm:w-[180px] md:w-[220px] h-auto"
-              src="https://d3d57fbyf4vdnc.cloudfront.net/banco_imagenes/01-logos/logo-ofimundo-blanco.png"
+              src="/logo-ofimundo-navidad-blanco.png"
               alt="Ofimundo"
               width={230}
               height={50}
@@ -120,14 +120,12 @@ export function Header() {
           <ThemeToggle />
 
           {/* Botón Mi Cuenta para escritorio y tablet */}
-          <a
-            href="https://micuenta.ofimundo.cl/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/micuenta"
             className="btn-account hidden sm:inline-flex text-center px-4 py-2.5 sm:py-3 bg-linear-to-br from-(--ofimundo-purple) to-(--ofimundo-magenta) text-white rounded-lg text-xs sm:text-sm font-semibold hover:from-[#241a78] hover:to-[#c62842] transition shadow-md shrink-0"
           >
             MI CUENTA
-          </a>
+          </Link>
 
           {/* Botón Hamburguesa para móvil/tablet (< 1024px) */}
           <button
@@ -235,15 +233,13 @@ export function Header() {
 
             {/* Botón Mi Cuenta en menú móvil */}
             <li className="pt-2">
-              <a
-                href="https://micuenta.ofimundo.cl/"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/micuenta"
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full text-center block py-3 bg-linear-to-br from-(--ofimundo-purple) to-(--ofimundo-magenta) text-white rounded-xl text-sm font-bold shadow-md hover:opacity-95 transition"
               >
                 MI CUENTA
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
