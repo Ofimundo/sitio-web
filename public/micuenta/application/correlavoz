@@ -21,7 +21,6 @@
     <title>Corre la Voz - Ofimundo</title>
     <meta name="description" content="Campaña Corre la Voz de Ofimundo. Refiere a una empresa y gana giftcards de hasta $100.000 por cada referido que contrate nuestros servicios." />
     <link rel="canonical" href="https://ofimundo.cl/correlavoz" />
-    <script src="/correlavoz/js/session_correlavoz.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
       /* -----------------------------------------------------
@@ -201,12 +200,13 @@
       .footer-card {
         background: linear-gradient(
           135deg,
-          rgba(88, 28, 135, 0.45) 0%,
-          rgba(131, 24, 67, 0.35) 100%
+          rgba(255, 255, 255, 0.95) 0%,
+          rgba(250, 245, 255, 0.95) 100%
         ) !important;
         backdrop-filter: blur(12px) !important;
         -webkit-backdrop-filter: blur(12px) !important;
-        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(139, 92, 246, 0.2) !important;
+        box-shadow: 0 10px 25px -5px rgba(88, 28, 135, 0.08) !important;
       }
 
       .footer-title-bar {
@@ -663,6 +663,7 @@
                       type="text"
                       id="referidor_nombre"
                       required
+                      placeholder="Ej: Juan Pérez"
                       class="w-full px-5 py-3.5 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none transition-colors text-base"
                     />
                   </div>
@@ -680,6 +681,7 @@
                       type="text"
                       id="referidor_empresa"
                       required
+                      placeholder="Ej: Mi Empresa S.A."
                       class="w-full px-5 py-3.5 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none transition-colors text-base"
                     />
                   </div>
@@ -692,6 +694,7 @@
                       type="email"
                       id="referidor_email"
                       required
+                      placeholder="Ej: juan.perez@empresa.cl"
                       class="w-full px-5 py-3.5 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none transition-colors text-base"
                     />
                   </div>
@@ -704,6 +707,7 @@
                       type="tel"
                       id="referidor_telefono"
                       required
+                      placeholder="Ej: 987654321"
                       class="w-full px-5 py-3.5 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none transition-colors text-base"
                     />
                   </div>
@@ -864,22 +868,22 @@
         </div>
       </section>
 
-      <!-- Footer - Diseño en capas con wave -->
-      <footer class="relative bg-gray-900 overflow-hidden">
-        <!-- Wave decorativo -->
-        <div class="absolute top-0 left-0 w-full overflow-hidden leading-none">
+      <!-- Footer - Modo Claro Consistente -->
+      <footer class="relative bg-slate-50 border-t border-purple-100 overflow-hidden">
+        <!-- Wave decorativo suave -->
+        <div class="absolute top-0 left-0 w-full overflow-hidden leading-none pointer-events-none">
           <svg
-            class="relative block w-full h-20"
+            class="relative block w-full h-16 sm:h-20"
             viewBox="0 0 1200 120"
             preserveAspectRatio="none"
           >
             <path
               d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
-              fill="url(#gradient)"
-              opacity="0.3"
+              fill="url(#gradient-light)"
+              opacity="0.15"
             ></path>
             <defs>
-              <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <linearGradient id="gradient-light" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop
                   offset="0%"
                   style="stop-color: #ec4899; stop-opacity: 1"
@@ -894,9 +898,9 @@
         </div>
 
         <div
-          class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12"
+          class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12"
         >
-          <!-- Grid principal con fondo semi-transparente -->
+          <!-- Grid principal con fondo de tarjeta claro -->
           <div
             class="footer-card rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-12 mb-8"
           >
@@ -905,12 +909,12 @@
               <div>
                 <a href="/" class="inline-block mb-4" aria-label="Ir al inicio">
                   <img
-                    src="https://d3d57fbyf4vdnc.cloudfront.net/banco_imagenes/01-logos/logo-ofimundo-blanco.png"
+                    src="/correlavoz/images/logo-oscuro.png"
                     alt="Ofimundo"
                     class="h-9 sm:h-10 w-auto object-contain"
                   />
                 </a>
-                <p class="text-white/90 text-base mb-6 leading-relaxed">
+                <p class="text-gray-600 text-sm sm:text-base mb-6 leading-relaxed">
                   Tu transformación,<br />nuestra pasión
                 </p>
                 <div class="flex gap-3">
@@ -968,7 +972,7 @@
               <!-- Empresa -->
               <div>
                 <h4
-                  class="text-white font-bold text-lg mb-5 flex items-center gap-2"
+                  class="text-gray-900 font-bold text-lg mb-5 flex items-center gap-2"
                 >
                   <span class="footer-title-bar"></span>
                   Empresa
@@ -977,21 +981,21 @@
                   <li>
                     <a
                       href="/"
-                      class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
+                      class="text-gray-600 hover:text-purple-700 hover:translate-x-1 transition-all inline-block font-medium"
                       >Home</a
                     >
                   </li>
                   <li>
                     <a
                       href="/somos-ofimundo"
-                      class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
+                      class="text-gray-600 hover:text-purple-700 hover:translate-x-1 transition-all inline-block font-medium"
                       >Somos Ofimundo</a
                     >
                   </li>
                   <li>
                     <a
                       href="/contacto"
-                      class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
+                      class="text-gray-600 hover:text-purple-700 hover:translate-x-1 transition-all inline-block font-medium"
                       >Contacto</a
                     >
                   </li>
@@ -1001,7 +1005,7 @@
               <!-- Servicios -->
               <div>
                 <h4
-                  class="text-white font-bold text-lg mb-5 flex items-center gap-2"
+                  class="text-gray-900 font-bold text-lg mb-5 flex items-center gap-2"
                 >
                   <span class="footer-title-bar"></span>
                   Servicios
@@ -1010,21 +1014,21 @@
                   <li>
                     <a
                       href="/soluciones#mps"
-                      class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
+                      class="text-gray-600 hover:text-purple-700 hover:translate-x-1 transition-all inline-block font-medium"
                       >MPS</a
                     >
                   </li>
                   <li>
                     <a
                       href="/soluciones#salas"
-                      class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
+                      class="text-gray-600 hover:text-purple-700 hover:translate-x-1 transition-all inline-block font-medium"
                       >Salas Colaborativas</a
                     >
                   </li>
                   <li>
                     <a
                       href="/soluciones#automatizaciones"
-                      class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
+                      class="text-gray-600 hover:text-purple-700 hover:translate-x-1 transition-all inline-block font-medium"
                       >Automatización</a
                     >
                   </li>
@@ -1034,7 +1038,7 @@
               <!-- Legal e Info -->
               <div>
                 <h4
-                  class="text-white font-bold text-lg mb-5 flex items-center gap-2"
+                  class="text-gray-900 font-bold text-lg mb-5 flex items-center gap-2"
                 >
                   <span class="footer-title-bar"></span>
                   Legal
@@ -1043,7 +1047,7 @@
                   <li>
                     <a
                       href="/politica-de-privacidad"
-                      class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
+                      class="text-gray-600 hover:text-purple-700 hover:translate-x-1 transition-all inline-block font-medium"
                       >Política de Privacidad</a
                     >
                   </li>
@@ -1052,21 +1056,21 @@
                       href="https://micuenta.ofimundo.cl/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
+                      class="text-gray-600 hover:text-purple-700 hover:translate-x-1 transition-all inline-block font-medium"
                       >Mi Cuenta</a
                     >
                   </li>
                   <li>
                     <a
                       href="/conoce-tu-factura"
-                      class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
+                      class="text-gray-600 hover:text-purple-700 hover:translate-x-1 transition-all inline-block font-medium"
                       >Conoce tu factura</a
                     >
                   </li>
                   <li>
                     <a
                       href="/puntoetico"
-                      class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
+                      class="text-gray-600 hover:text-purple-700 hover:translate-x-1 transition-all inline-block font-medium"
                       >Punto Ético</a
                     >
                   </li>
@@ -1076,7 +1080,7 @@
               <!-- Grupo Ofimundo -->
               <div>
                 <h4
-                  class="text-white font-bold text-lg mb-5 flex items-center gap-2"
+                  class="text-gray-900 font-bold text-lg mb-5 flex items-center gap-2"
                 >
                   <span class="footer-title-bar"></span>
                   Grupo Ofimundo
@@ -1087,7 +1091,7 @@
                       href="https://dreamtec.cl/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
+                      class="text-gray-600 hover:text-purple-700 hover:translate-x-1 transition-all inline-block font-medium"
                       >Dreamtec</a
                     >
                   </li>
@@ -1096,7 +1100,7 @@
                       href="https://globalhorizonlatam.com/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
+                      class="text-gray-600 hover:text-purple-700 hover:translate-x-1 transition-all inline-block font-medium"
                       >Global Horizon Latam</a
                     >
                   </li>
@@ -1105,7 +1109,7 @@
                       href="https://cxhiway.com/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block"
+                      class="text-gray-600 hover:text-purple-700 hover:translate-x-1 transition-all inline-block font-medium"
                       >Hiway</a
                     >
                   </li>
@@ -1116,10 +1120,10 @@
 
           <!-- Bottom bar: Copyright y Grupo Empresarial Ofimundo -->
           <div
-            class="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4"
+            class="border-t border-purple-200/60 pt-6 flex flex-col md:flex-row items-center justify-between gap-4"
           >
             <p
-              class="text-white/70 text-xs sm:text-sm order-2 md:order-1 text-center md:text-left"
+              class="text-gray-500 text-xs sm:text-sm order-2 md:order-1 text-center md:text-left font-medium"
             >
               Copyright © 2026 | Ofimundo, todos los derechos reservados
             </p>
@@ -1127,14 +1131,14 @@
             <div
               class="flex flex-col items-center md:items-end gap-1.5 order-1 md:order-2"
             >
-              <p class="text-white/70 text-xs sm:text-sm">
+              <p class="text-gray-500 text-xs sm:text-sm font-medium">
                 Un ecosistema de soluciones para cada desafío
               </p>
               <div
                 class="flex flex-wrap items-center justify-center md:justify-end gap-3 sm:gap-4"
               >
                 <span
-                  class="text-white/80 text-sm sm:text-base font-medium tracking-wider uppercase"
+                  class="text-gray-800 text-sm sm:text-base font-bold tracking-wider uppercase"
                 >
                   GRUPO EMPRESARIAL OFIMUNDO
                 </span>
@@ -1153,7 +1157,7 @@
                       class="h-[28px] w-auto max-w-none shrink-0"
                     />
                   </a>
-                  <span class="text-white/40 text-sm select-none">|</span>
+                  <span class="text-gray-300 text-sm select-none">|</span>
                   <a
                     href="https://dreamtec.cl/"
                     target="_blank"
@@ -1168,7 +1172,7 @@
                       class="h-[28px] w-auto max-w-none shrink-0"
                     />
                   </a>
-                  <span class="text-white/40 text-sm select-none">|</span>
+                  <span class="text-gray-300 text-sm select-none">|</span>
                   <a
                     href="https://globalhorizonlatam.com/"
                     target="_blank"
@@ -1183,12 +1187,12 @@
                       class="h-[28px] w-auto max-w-none shrink-0"
                     />
                   </a>
-                  <span class="text-white/40 text-sm select-none">|</span>
+                  <span class="text-gray-300 text-sm select-none">|</span>
                   <a
                     href="https://cxhiway.com/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center justify-center h-[28px] text-white opacity-90 hover:opacity-100 transition-opacity"
+                    class="inline-flex items-center justify-center h-[28px] text-gray-800 opacity-90 hover:opacity-100 transition-opacity"
                     title="Hiway"
                     aria-label="Hiway"
                   >

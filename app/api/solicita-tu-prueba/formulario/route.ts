@@ -1,99 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { injectSolicitaTuPrueba } from "@/lib/db";
-import { ConfidentialClientApplication } from "@azure/msal-node";
 
 export const dynamic = "force-dynamic";
 
-const GRAPH_BASE_URL = "https://graph.microsoft.com/v1.0";
-const CLIENT_ID = process.env.MICROSOFT_CLIENT_ID;
-const CLIENT_SECRET = process.env.MICROSOFT_CLIENT_SECRET;
-const TENANT_ID = process.env.MICROSOFT_TENANT_ID;
-const EMAIL_FROM = process.env.MICROSOFT_SENDER_EMAIL || "sistemasdigitales@ofimundo.cl";
-const EMAIL_DESTINO = process.env.SOLICITA_PRUEBA_DESTINO_EMAIL || "hola@ofimundo.cl";
-
-function escapeHtml(value: unknown): string {
-  return String(value ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
-}
-
-async function getGraphToken(): Promise<string | null> {
-  if (!CLIENT_ID || !CLIENT_SECRET || !TENANT_ID) {
-    return null;
-  }
-  try {
-    const cca = new ConfidentialClientApplication({
-      auth: {
-        clientId: CLIENT_ID,
-        clientSecret: CLIENT_SECRET,
-        authority: `https://login.microsoftonline.com/${TENANT_ID}`,
-      },
-    });
-    const result = await cca.acquireTokenByClientCredential({
-      scopes: ["https://graph.microsoft.com/.default"],
-    });
-    return result?.accessToken ?? null;
-  } catch (err) {
-    console.warn("[Solicita tu Prueba] Error obteniendo token de Microsoft Graph:", err);
-    return null;
-  }
-}
-
-async function sendMailGraph(payload: {
-  subject: string;
-  from: string;
-  to: string;
-  replyTo: string;
-  htmlBody: string;
-}): Promise<boolean> {
-  const token = await getGraphToken();
-  if (!token) return false;
-
-  const body = {
-    message: {
-      subject: payload.subject,
-      from: {
-        emailAddress: { address: payload.from, name: "Comunicado Sistemas Ofimundo" },
-      },
-      toRecipients: [
-        {
-          emailAddress: { address: payload.to, name: payload.to },
-        },
-      ],
-      replyTo: [
-        {
-          emailAddress: { address: payload.replyTo, name: payload.replyTo },
-        },
-      ],
-      body: {
-        contentType: "html",
-        content: payload.htmlBody,
-      },
-    },
-    saveToSentItems: true,
-  };
-
-  const res = await fetch(
-    `${GRAPH_BASE_URL}/users/${encodeURIComponent(payload.from)}/sendMail`,
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(body),
-    }
-  );
-
-  return res.ok;
-}
-
 /**
  * Valida un RUT chileno usando el algoritmo Módulo 11.
- * Acepta formatos con o sin puntos y guión (ej: 76.123.456-7, 76123456-7).
+ * Acepta formatos con o sin puntos y guión (ej: 76.123.456-0, 76123456-0).
  */
 function validarRutChileno(rutRaw: string): boolean {
   if (!rutRaw || typeof rutRaw !== "string") return false;
@@ -231,7 +142,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Normalizar RUT
+    // Normalizar RUT y preparar datos para el endpoint de captación
     const rutNormalizado = formatearRut(payload.rut);
     const dataToSend = {
       nombre: payload.nombre,
@@ -241,52 +152,8 @@ export async function POST(request: NextRequest) {
       email: payload.email,
     };
 
-    // 5. Inyectar en Softland CRM mediante nuevo Stored Procedure de Landing Solicita tu Prueba
-    let softlandResult = { success: false, message: "" };
-    try {
-      softlandResult = await injectSolicitaTuPrueba({
-        empresa: payload.empresa,
-        rut: rutNormalizado,
-        nombre: payload.nombre,
-        telefono: telDigits,
-        email: payload.email,
-      });
-      console.log("[Solicita tu Prueba] Inyección CRM (PA_INS_LANDING_SOLICITA_TU_PRUEBA_FORMULARIO):", softlandResult);
-    } catch (crmError) {
-      console.error("[Solicita tu Prueba] Error inyectando en CRM:", crmError);
-    }
-
-    // 6. Enviar correo de notificación a hola@ofimundo.cl vía Microsoft Graph
-    let emailEnviado = false;
-    try {
-      const emailHtml = `<html>
-<body>
-<p>Has recibido una nueva solicitud desde el sitio web de Ofimundo - Solicita Tu Prueba.</p>
-<p><strong>Detalles del contacto:</strong></p>
-<p>
-<strong>Nombre y apellido:</strong> ${escapeHtml(payload.nombre)}<br>
-<strong>RUT:</strong> ${escapeHtml(rutNormalizado)}<br>
-<strong>Empresa:</strong> ${escapeHtml(payload.empresa)}<br>
-<strong>Teléfono:</strong> ${escapeHtml(telDigits)}<br>
-<strong>Email corporativo:</strong> ${escapeHtml(payload.email)}
-</p>
-<p>Saludos</p>
-</body>
-</html>`;
-
-      emailEnviado = await sendMailGraph({
-        subject: "Nueva solicitud web - Landing Solicita Tu Prueba",
-        from: EMAIL_FROM,
-        to: EMAIL_DESTINO,
-        replyTo: payload.email,
-        htmlBody: emailHtml,
-      });
-      console.log("[Solicita tu Prueba] Correo enviado a " + EMAIL_DESTINO + ":", emailEnviado);
-    } catch (mailError) {
-      console.warn("[Solicita tu Prueba] Aviso: Error enviando correo:", mailError);
-    }
-
-    // 6. Reenviar al nuevo endpoint externo de captación (HTTPS)
+    // 5. Reenviar al endpoint externo de captación (Stuedemann S.A.)
+    // El backend de Stuedemann se encarga de inyectar en el CRM de Softland y despachar el correo
     const upstreamUrl = process.env.SOLICITA_PRUEBA_ENDPOINT || "https://stuedemann.cl/api/v1/landing/solicita-tu-prueba";
     let upstreamData: unknown = null;
     let upstreamStatus = 200;
@@ -313,15 +180,20 @@ export async function POST(request: NextRequest) {
         upstreamData = null;
       }
     } catch (upstreamErr) {
-      console.warn("[Solicita tu Prueba] Aviso: Falló reenvío a endpoint externo:", upstreamErr);
-      upstreamData = { warning: "Reenvío externo no completado, pero solicitud registrada en CRM." };
+      console.warn("[Solicita tu Prueba] Error conectando con endpoint de captación:", upstreamErr);
+      return NextResponse.json(
+        {
+          status: 500,
+          error: "El servicio de captación no se encuentra disponible temporalmente.",
+          response: { error: "Servicio externo no disponible" },
+        },
+        { status: 500 }
+      );
     }
 
     return NextResponse.json({
       status: upstreamStatus >= 200 && upstreamStatus < 300 ? 200 : upstreamStatus,
-      success: true,
-      crm: softlandResult,
-      email: emailEnviado,
+      success: upstreamStatus >= 200 && upstreamStatus < 300,
       response: upstreamData,
     });
   } catch (error) {
