@@ -469,36 +469,6 @@ const peopleList = [
       { "id_competencia": 32, "tipo": "Específicas", "categoria": "Administración y Finanzas", "competencia": "Búsqueda de información" }
     ]
   },
-  //{
-  //  "id": 14,
-  //  "nombre": "Valeria Millán",
-  //  "foto": "img/ofimundo/ValeriaMillan.png",
-  //  "empresa": "Ofimundo",
-  //  "area": "Administración y Finanzas",
-  //  "cargo": "Analista de Tesorería",
-  //  "competencias": [
-  //    { "id_competencia": 1, "tipo": "Transversales", "categoria": "Ambición", "competencia": "Orientación a resultados" },
-  //    { "id_competencia": 2, "tipo": "Transversales", "categoria": "Ambición", "competencia": "Iniciativa" },
-  //    { "id_competencia": 3, "tipo": "Transversales", "categoria": "Ambición", "competencia": "Perseverancia" },
-  //    { "id_competencia": 4, "tipo": "Transversales", "categoria": "Ambición", "competencia": "Discriminar" },
-  //    { "id_competencia": 5, "tipo": "Transversales", "categoria": "Accountability", "competencia": "Temple" },
-  //    { "id_competencia": 6, "tipo": "Transversales", "categoria": "Accountability", "competencia": "Responsabilidad" },
-  //    { "id_competencia": 7, "tipo": "Transversales", "categoria": "Start Up Mindset", "competencia": "Adaptabilidad al cambio" },
-  //    { "id_competencia": 8, "tipo": "Transversales", "categoria": "Start Up Mindset", "competencia": "Aprendizaje Continuo" },
-  //    { "id_competencia": 9, "tipo": "Transversales", "categoria": "Start Up Mindset", "competencia": "Innovación" },
-  //    { "id_competencia": 10, "tipo": "Transversales", "categoria": "Compañerismo", "competencia": "Trabajo en equipo" },
-  //    { "id_competencia": 11, "tipo": "Transversales", "categoria": "Compañerismo", "competencia": "Apoyo a compañeros" },
-  //    { "id_competencia": 12, "tipo": "Transversales", "categoria": "Customer Centric", "competencia": "Orientación a Cliente interno y externo" },
-  //    { "id_competencia": 13, "tipo": "Transversales", "categoria": "Respeto", "competencia": "Autocontrol" },
-  //    { "id_competencia": 14, "tipo": "Transversales", "categoria": "Honestidad", "competencia": "Integridad" },
-  //    { "id_competencia": 15, "tipo": "Transversales", "categoria": "Honestidad", "competencia": "Franqueza, Confiabilidad Integridad" },
-  //    { "id_competencia": 16, "tipo": "Específicas", "categoria": "Trabajo bien hecho", "competencia": "Calidad del Trabajo" },
-  //    { "id_competencia": 17, "tipo": "Específicas", "categoria": "Trabajo bien hecho", "competencia": "Profundidad en el conocimiento de los productos" },
-  //    { "id_competencia": 30, "tipo": "Específicas", "categoria": "Administración y Finanzas", "competencia": "Habilidad Analítica" },
-  //    { "id_competencia": 31, "tipo": "Específicas", "categoria": "Administración y Finanzas", "competencia": "Preocupación por el Orden y la Claridad" },
-  //    { "id_competencia": 32, "tipo": "Específicas", "categoria": "Administración y Finanzas", "competencia": "Búsqueda de información" }
-  //  ]
-  //},
   {
     "id": 15,
     "nombre": "Satenik Simonyan",
@@ -623,38 +593,7 @@ const peopleList = [
       { "id_competencia": 37, "tipo": "Específicas", "categoria": "Tecnología", "competencia": "Preocupación por el orden y la claridad" }
     ]
   },
-  //{
-  //  "id": 19,
-  //  "nombre": "Adán Moris",
-  //  "foto": "img/ofimundo/AdanMoris.png",
-  //  "empresa": "Ofimundo",
-  //  "area": "Tecnología e Innovación",
-  //  "cargo": "Desarrollador",
-  //  "competencias": [
-  //    { "id_competencia": 1, "tipo": "Transversales", "categoria": "Ambición", "competencia": "Orientación a resultados" },
-  //    { "id_competencia": 2, "tipo": "Transversales", "categoria": "Ambición", "competencia": "Iniciativa" },
-  //    { "id_competencia": 3, "tipo": "Transversales", "categoria": "Ambición", "competencia": "Perseverancia" },
-  //    { "id_competencia": 4, "tipo": "Transversales", "categoria": "Ambición", "competencia": "Discriminar" },
-  //    { "id_competencia": 5, "tipo": "Transversales", "categoria": "Accountability", "competencia": "Temple" },
-  //    { "id_competencia": 6, "tipo": "Transversales", "categoria": "Accountability", "competencia": "Responsabilidad" },
-  //    { "id_competencia": 7, "tipo": "Transversales", "categoria": "Start Up Mindset", "competencia": "Adaptabilidad al cambio" },
-  //    { "id_competencia": 8, "tipo": "Transversales", "categoria": "Start Up Mindset", "competencia": "Aprendizaje Continuo" },
-  //    { "id_competencia": 9, "tipo": "Transversales", "categoria": "Start Up Mindset", "competencia": "Innovación" },
-  //    { "id_competencia": 10, "tipo": "Transversales", "categoria": "Compañerismo", "competencia": "Trabajo en equipo" },
-  //    { "id_competencia": 11, "tipo": "Transversales", "categoria": "Compañerismo", "competencia": "Apoyo a compañeros" },
-  //    { "id_competencia": 12, "tipo": "Transversales", "categoria": "Customer Centric", "competencia": "Orientación a Cliente interno y externo" },
-  //    { "id_competencia": 13, "tipo": "Transversales", "categoria": "Respeto", "competencia": "Autocontrol" },
-  //    { "id_competencia": 14, "tipo": "Transversales", "categoria": "Honestidad", "competencia": "Integridad" },
-  //    { "id_competencia": 15, "tipo": "Transversales", "categoria": "Honestidad", "competencia": "Franqueza, Confiabilidad Integridad" },
-  //    { "id_competencia": 16, "tipo": "Específicas", "categoria": "Trabajo bien hecho", "competencia": "Calidad del Trabajo" },
-  //    { "id_competencia": 17, "tipo": "Específicas", "categoria": "Trabajo bien hecho", "competencia": "Profundidad en el conocimiento de los productos" },
-  //    { "id_competencia": 33, "tipo": "Específicas", "categoria": "Tecnología", "competencia": "Dinamismo" },
-  //    { "id_competencia": 34, "tipo": "Específicas", "categoria": "Tecnología", "competencia": "Conciencia Organizacional y Relacionamiento" },
-  //    { "id_competencia": 35, "tipo": "Específicas", "categoria": "Tecnología", "competencia": "Presentación de Soluciones Comerciales" },
-  //    { "id_competencia": 36, "tipo": "Específicas", "categoria": "Tecnología", "competencia": "Resolución de Problemas Comerciales" },
-  //    { "id_competencia": 37, "tipo": "Específicas", "categoria": "Tecnología", "competencia": "Preocupación por el orden y la claridad" }
-  //  ]
-  //},
+
   {
     "id": 20,
     "nombre": "César Caruz",
@@ -1778,39 +1717,6 @@ const peopleList = [
   },
   {
     "id": 57,
-    "nombre": "Manuel Ramírez",
-    "foto": "img/dreamtec/ManuelRamirez.png",
-    "empresa": "Dreamtec",
-    "area": "Comercial",
-    "cargo": "Ejecutivo Comercial",
-    "competencias": [
-      { "id_competencia": 1, "tipo": "Transversales", "categoria": "Ambición", "competencia": "Orientación a resultados" },
-      { "id_competencia": 2, "tipo": "Transversales", "categoria": "Ambición", "competencia": "Iniciativa" },
-      { "id_competencia": 3, "tipo": "Transversales", "categoria": "Ambición", "competencia": "Perseverancia" },
-      { "id_competencia": 4, "tipo": "Transversales", "categoria": "Ambición", "competencia": "Discriminar" },
-      { "id_competencia": 5, "tipo": "Transversales", "categoria": "Accountability", "competencia": "Temple" },
-      { "id_competencia": 6, "tipo": "Transversales", "categoria": "Accountability", "competencia": "Responsabilidad" },
-      { "id_competencia": 7, "tipo": "Transversales", "categoria": "Start Up Mindset", "competencia": "Adaptabilidad al cambio" },
-      { "id_competencia": 8, "tipo": "Transversales", "categoria": "Start Up Mindset", "competencia": "Aprendizaje Continuo" },
-      { "id_competencia": 9, "tipo": "Transversales", "categoria": "Start Up Mindset", "competencia": "Innovación" },
-      { "id_competencia": 10, "tipo": "Transversales", "categoria": "Compañerismo", "competencia": "Trabajo en equipo" },
-      { "id_competencia": 11, "tipo": "Transversales", "categoria": "Compañerismo", "competencia": "Apoyo a compañeros" },
-      { "id_competencia": 12, "tipo": "Transversales", "categoria": "Customer Centric", "competencia": "Orientación a Cliente interno y externo" },
-      { "id_competencia": 13, "tipo": "Transversales", "categoria": "Respeto", "competencia": "Autocontrol" },
-      { "id_competencia": 14, "tipo": "Transversales", "categoria": "Honestidad", "competencia": "Integridad" },
-      { "id_competencia": 15, "tipo": "Transversales", "categoria": "Honestidad", "competencia": "Franqueza, Confiabilidad Integridad" },
-      { "id_competencia": 16, "tipo": "Específicas", "categoria": "Trabajo bien hecho", "competencia": "Calidad del Trabajo" },
-      { "id_competencia": 17, "tipo": "Específicas", "categoria": "Trabajo bien hecho", "competencia": "Profundidad en el conocimiento de los productos" },
-      { "id_competencia": 23, "tipo": "Específicas", "categoria": "Comercial", "competencia": "Dinamismo" },
-      { "id_competencia": 24, "tipo": "Específicas", "categoria": "Comercial", "competencia": "Negociación" },
-      { "id_competencia": 25, "tipo": "Específicas", "categoria": "Comercial", "competencia": "Conciencia Organizacional y Relacionamiento" },
-      { "id_competencia": 26, "tipo": "Específicas", "categoria": "Comercial", "competencia": "Presentación de Soluciones Comerciales" },
-      { "id_competencia": 27, "tipo": "Específicas", "categoria": "Comercial", "competencia": "Resolución de Problemas Comerciales" }
-
-    ]
-  },
-  {
-    "id": 58,
     "nombre": "Aliro Mella",
     "foto": "img/dreamtec/AliroMella.png",
     "empresa": "Dreamtec",
@@ -1842,6 +1748,40 @@ const peopleList = [
 
     ]
   },
+  {
+    "id": 58,
+    "nombre": "Manuel Ramírez",
+    "foto": "img/dreamtec/ManuelRamirez.png",
+    "empresa": "Dreamtec",
+    "area": "Comercial",
+    "cargo": "Ejecutivo Comercial",
+    "competencias": [
+      { "id_competencia": 1, "tipo": "Transversales", "categoria": "Ambición", "competencia": "Orientación a resultados" },
+      { "id_competencia": 2, "tipo": "Transversales", "categoria": "Ambición", "competencia": "Iniciativa" },
+      { "id_competencia": 3, "tipo": "Transversales", "categoria": "Ambición", "competencia": "Perseverancia" },
+      { "id_competencia": 4, "tipo": "Transversales", "categoria": "Ambición", "competencia": "Discriminar" },
+      { "id_competencia": 5, "tipo": "Transversales", "categoria": "Accountability", "competencia": "Temple" },
+      { "id_competencia": 6, "tipo": "Transversales", "categoria": "Accountability", "competencia": "Responsabilidad" },
+      { "id_competencia": 7, "tipo": "Transversales", "categoria": "Start Up Mindset", "competencia": "Adaptabilidad al cambio" },
+      { "id_competencia": 8, "tipo": "Transversales", "categoria": "Start Up Mindset", "competencia": "Aprendizaje Continuo" },
+      { "id_competencia": 9, "tipo": "Transversales", "categoria": "Start Up Mindset", "competencia": "Innovación" },
+      { "id_competencia": 10, "tipo": "Transversales", "categoria": "Compañerismo", "competencia": "Trabajo en equipo" },
+      { "id_competencia": 11, "tipo": "Transversales", "categoria": "Compañerismo", "competencia": "Apoyo a compañeros" },
+      { "id_competencia": 12, "tipo": "Transversales", "categoria": "Customer Centric", "competencia": "Orientación a Cliente interno y externo" },
+      { "id_competencia": 13, "tipo": "Transversales", "categoria": "Respeto", "competencia": "Autocontrol" },
+      { "id_competencia": 14, "tipo": "Transversales", "categoria": "Honestidad", "competencia": "Integridad" },
+      { "id_competencia": 15, "tipo": "Transversales", "categoria": "Honestidad", "competencia": "Franqueza, Confiabilidad Integridad" },
+      { "id_competencia": 16, "tipo": "Específicas", "categoria": "Trabajo bien hecho", "competencia": "Calidad del Trabajo" },
+      { "id_competencia": 17, "tipo": "Específicas", "categoria": "Trabajo bien hecho", "competencia": "Profundidad en el conocimiento de los productos" },
+      { "id_competencia": 23, "tipo": "Específicas", "categoria": "Comercial", "competencia": "Dinamismo" },
+      { "id_competencia": 24, "tipo": "Específicas", "categoria": "Comercial", "competencia": "Negociación" },
+      { "id_competencia": 25, "tipo": "Específicas", "categoria": "Comercial", "competencia": "Conciencia Organizacional y Relacionamiento" },
+      { "id_competencia": 26, "tipo": "Específicas", "categoria": "Comercial", "competencia": "Presentación de Soluciones Comerciales" },
+      { "id_competencia": 27, "tipo": "Específicas", "categoria": "Comercial", "competencia": "Resolución de Problemas Comerciales" }
+
+    ]
+  },
+
   {
     "id": 59,
     "nombre": "Sergio Godoy",
@@ -2521,6 +2461,26 @@ const peopleList = [
 ];
 
 const reconocimientosList = [
+    {
+    id_reconocimiento: 25,
+   fecha: "Noviembre 2026",
+    dimension: "SE NOTÓ", 
+    destinatarioId: 26, 
+   remitente: "Arelis Hernández",
+    competencia: "Aprendizaje Continuo",
+    categoria: "Start Up Mindset",
+    mensaje: "Desde su rol en selección, tomó la iniciativa de explorar herramientas de inteligencia artificial y aplicó lo aprendido para desarrollar y probar una aplicación que reúne en un solo lugar la gestión de los procesos de selección. Su iniciativa integra tareas que el equipo realizaba en un portal, una planilla Excel y el correo, lo que facilita el seguimiento de las postulaciones y la consulta del avance de cada proceso."
+  },
+  {
+    id_reconocimiento: 41,
+   fecha: "Noviembre 2026",
+    dimension: "SE NOTÓ", 
+    destinatarioId: 44, 
+   remitente: "Ricardo Romero",
+    competencia: "Apoyo a compañeros",
+    categoria: "Compañerismo",
+    mensaje: "Carlos brindó apoyo técnico oportuno durante la implementación de la nueva cuenta de Clínicas del Cobre, colaborando en las configuraciones requeridas en las instalaciones del cliente. Su disposición y conocimiento técnico permitieron resolver incidencias a tiempo, asegurar la continuidad del proyecto y cumplir con los plazos establecidos."
+  },
   {
     id_reconocimiento: 43,
    fecha: "Octubre 2026",

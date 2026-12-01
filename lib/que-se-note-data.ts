@@ -7463,11 +7463,11 @@ export const peopleList: Person[] = [
   },
   {
     "id": 57,
-    "nombre": "Manuel Ramírez",
-    "foto": "/que-se-note/img/dreamtec/ManuelRamirez.png",
+    "nombre": "Aliro Mella",
+    "foto": "/que-se-note/img/dreamtec/AliroMella.png",
     "empresa": "Dreamtec",
     "area": "Comercial",
-    "cargo": "Ejecutivo Comercial",
+    "cargo": "Experience Manager",
     "competencias": [
       {
         "id_competencia": 1,
@@ -7605,11 +7605,11 @@ export const peopleList: Person[] = [
   },
   {
     "id": 58,
-    "nombre": "Aliro Mella",
-    "foto": "/que-se-note/img/dreamtec/AliroMella.png",
+    "nombre": "Manuel Ramírez",
+    "foto": "/que-se-note/img/dreamtec/ManuelRamirez.png",
     "empresa": "Dreamtec",
     "area": "Comercial",
-    "cargo": "Experience Manager",
+    "cargo": "Ejecutivo Comercial",
     "competencias": [
       {
         "id_competencia": 1,
@@ -10566,6 +10566,26 @@ export const peopleList: Person[] = [
 ];
 
 export const reconocimientosList: Reconocimiento[] = [
+  {
+    "id_reconocimiento": 25,
+    "fecha": "Noviembre 2026",
+    "dimension": "SE NOTÓ",
+    "destinatarioId": 26,
+    "remitente": "Arelis Hernández",
+    "competencia": "Aprendizaje Continuo",
+    "categoria": "Start Up Mindset",
+    "mensaje": "Desde su rol en selección, tomó la iniciativa de explorar herramientas de inteligencia artificial y aplicó lo aprendido para desarrollar y probar una aplicación que reúne en un solo lugar la gestión de los procesos de selección. Su iniciativa integra tareas que el equipo realizaba en un portal, una planilla Excel y el correo, lo que facilita el seguimiento de las postulaciones y la consulta del avance de cada proceso."
+  },
+  {
+    "id_reconocimiento": 41,
+    "fecha": "Noviembre 2026",
+    "dimension": "SE NOTÓ",
+    "destinatarioId": 44,
+    "remitente": "Ricardo Romero",
+    "competencia": "Apoyo a compañeros",
+    "categoria": "Compañerismo",
+    "mensaje": "Carlos brindó apoyo técnico oportuno durante la implementación de la nueva cuenta de Clínicas del Cobre, colaborando en las configuraciones requeridas en las instalaciones del cliente. Su disposición y conocimiento técnico permitieron resolver incidencias a tiempo, asegurar la continuidad del proyecto y cumplir con los plazos establecidos."
+  },
   {
     "id_reconocimiento": 43,
     "fecha": "Octubre 2026",
